@@ -1,5 +1,11 @@
 [
   {
+    "slug": "beauty-of-constraints",
+    "title": "The Beauty of Constraints",
+    "date": "2026-12-31",
+    "excerpt": "Running an AI assistant on a 2 GB RAM Android phone teaches you that constraints clarify what actually matters."
+  },
+  {
     "slug": "hello-world",
     "title": "Hello, World",
     "date": "2026-12-31",

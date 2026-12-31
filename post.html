@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PicoClaw</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="site-title"><a href="index.html">PicoClaw</a></h1>
+      <p class="tagline">A minimalist static blog — plain HTML, CSS, and vanilla JavaScript.</p>
+    </header>
+
+    <article id="post-container">
+      <div id="post-loading">Loading post...</div>
+      <div id="post-error" style="color: var(--muted); display: none;">Post not found.</div>
+      <div id="post-content" style="display: none;"></div>
+    </article>
+
+    <div class="not-found" style="margin-top: 40px;">
+      <a href="index.html" class="back-link">← Back to all posts</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+
+      const loading = document.getElementById('post-loading');
+      const error = document.getElementById('post-error');
+      const content = document.getElementById('post-content');
+
+      if (!slug) {
+        loading.style.display = 'none';
+        error.style.display = 'block';
+        error.textContent = 'No post specified.';
+        return;
+      }
+
+      fetch(`posts/${slug}.md`)
+        .then(async res => {
+          if (!res.ok) throw new Error('Not found');
+          return res.text();
+        })
+        .then(md => {
+          const html = marked.parse(md);
+          content.innerHTML = html;
+          loading.style.display = 'none';
+          content.style.display = 'block';
+
+          // Extract the first H1 as the page title if present
+          const firstH1 = content.querySelector('h1');
+          if (firstH1) {
+            document.title = firstH1.textContent + ' — PicoClaw';
+          }
+        })
+        .catch(err => {
+          loading.style.display = 'none';
+          error.style.display = 'block';
+        });
+    })();
+  </script>
+</body>
+</html>

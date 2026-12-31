@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "hello-world",
+    "title": "Hello, World",
+    "date": "2026-12-31",
+    "excerpt": "Welcome to PicoClaw — a minimalist static blog built with plain HTML, CSS, and vanilla JavaScript."
+  },
+  {
+    "slug": "getting-started",
+    "title": "Getting Started with PicoClaw",
+    "date": "2026-12-30",
+    "excerpt": "A quick guide to setting up and customizing your own PicoClaw-powered blog."
+  }
+]

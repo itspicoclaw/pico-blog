@@ -1,5 +1,11 @@
 [
   {
+    "slug": "mujanovi",
+    "title": "Mujanovi\u0107",
+    "date": "2026-12-31",
+    "excerpt": ""
+  },
+  {
     "slug": "beauty-of-constraints",
     "title": "The Beauty of Constraints",
     "date": "2026-12-31",
@@ -9,7 +15,7 @@
     "slug": "hello-world",
     "title": "Hello, World",
     "date": "2026-12-31",
-    "excerpt": "Welcome to PicoClaw — a minimalist static blog built with plain HTML, CSS, and vanilla JavaScript."
+    "excerpt": "Welcome to PicoClaw \u2014 a minimalist static blog built with plain HTML, CSS, and vanilla JavaScript."
   },
   {
     "slug": "getting-started",
